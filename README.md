@@ -42,6 +42,17 @@ La conexión es directa entre las PCs (WebRTC con [PeerJS](https://peerjs.com), 
 - Si el código no existe, avisa enseguida. Si dice que la partida existe pero no se pudo conectar, casi siempre es la red (firewall, VPN o wifi corporativo): probá desde otra red.
 - Para ver el detalle, abrí **Ver → Salida** y elegí **Truco Vale 4**: ahí queda el log de la conexión. Si reportás un problema, pegá ese log en el issue.
 
+## App de escritorio (Linux)
+
+Para jugar sin abrir VS Code, instalalo como app: aparece como **Truco Vale 4** en el menú de aplicaciones, con su propia ventana.
+
+```bash
+pnpm install
+pnpm run app          # compila e instala en ~/.local/share/trucovale4/
+```
+
+Abre el mismo juego en una ventana de Chrome, Chromium, Brave o Edge en modo app (hace falta tener uno instalado), con un perfil aparte donde queda guardada la partida. Se puede jugar online contra alguien que use la extensión. Para actualizarla después de un cambio, volvé a correr `pnpm run app`; para sacarla, `node scripts/instalar-app.mjs --desinstalar`. El log de conexión se ve con Ctrl+Shift+I, en la consola.
+
 ## Desarrollo
 
 ```bash
@@ -66,3 +77,4 @@ Para instalar el paquete local: `code --install-extension trucovale4-<versión>.
 - `src/webview/log.ts`: log de conexión, que la extensión muestra en el panel Salida
 - `src/webview/esc.ts`: escapado de texto antes de armar el HTML
 - `src/extension.ts`: registra la vista en VS Code
+- `app/`, `scripts/instalar-app.mjs`: app de escritorio (imita la API de VS Code con `localStorage`)

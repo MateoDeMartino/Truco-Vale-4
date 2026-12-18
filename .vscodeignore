@@ -10,3 +10,6 @@ images/icon.jpg
 .github/**
 pnpm-lock.yaml
 **/*.map
+scripts/**
+logs/**
+app/**
