@@ -5,6 +5,9 @@ __pycache__/
 
 # Extensión de VS Code: los paquetes se generan con `npm run package`
 *.vsix
+
+# Logs de conexión copiados con `pnpm run logs`
+logs/
 node_modules/
 
 # C extensions
